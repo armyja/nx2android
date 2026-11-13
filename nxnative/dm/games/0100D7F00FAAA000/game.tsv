@@ -1,0 +1,39 @@
+# The Great Ace Attorney Chronicles, base game 1.0.0 (CN1.3), title ID 0100D7F00FAAA000.
+# This dump has its own main build ID; its SDK 10.4.1, NintendoSDK_movie subsdk0, and MT Framework SPK shader tables match the international base profile.
+# The RomFS contains 460 MT Framework shaders in one SPK package, plus ARC archives of models, textures, scripts and messages, loose textures, sound and H.264 movies.
+
+# ---- Identity ----
+title_id	0100D7F00FAAA000
+program_id	0100D7F00FAAA000
+
+# ---- App ----
+name	The Great Ace Attorney Chronicles
+ipa	TheGreatAceAttorneyChronicles.ipa
+app_category	public.app-category.adventure-games
+
+# ---- Versions ----
+build	v0	1.0.0(CN1.3)	main=d871b992e95b71c541ddc834f63c664b	subsdk0=84e50460493a12f26100e5150fbff271	sdk=d9add76fc264863d85fbbd1d70076c76
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	nativeNXx64/sa/NX_64/root.arc
+zip_store	.arc:.mfx:.mp4:.tex:.metallib
+
+# ---- Memory ----
+# The NPDM declares no system resource. The tested pool is 3285 MiB; main sizes its heap to pool minus 64 MiB.
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+
+# ---- Graphics ----
+# Keep CPU-written texture data visible after registration and later updates in the MT Framework texture upload path.
+tex_flush_upload	on
+tex_dirty_upload	on
+
+# ---- Shader split ----
+shader_groups	/nativeNXx64/=nativenxx64
+shader_note	The Great Ace Attorney Chronicles shaders (CN1.3)

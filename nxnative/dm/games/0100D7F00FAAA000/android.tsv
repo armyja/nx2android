@@ -1,0 +1,8 @@
+# The Great Ace Attorney Chronicles CN1.3 on Android, base game only.
+# Tested 2026-11-13 on OnePlus 8 (IN2010, Snapdragon 865 / Adreno 650, Android 16) with a packaged Turnip Vulkan driver: title, Adventures, Episode 1 Trial Part 1, and Medical Report Card front/back rotation render; a slot-7 manual save was created. The full game and save restoration are not yet tested.
+# The stock Qualcomm Vulkan driver on this device lacked the dynamic-rendering / imageless-framebuffer path used by the port; the tested build packages Turnip.
+# CN1.3 is the dump's display-version label; Episode 1 dialogue was tested in English and the Medical Report Card labels are Japanese. Chinese UI localization has not been tested.
+status	wip
+tested	v0 OnePlus 8 IN2010 (Snapdragon 865, Adreno 650, Android 16)
+package	org.nx2a.t0100d7f00faaa000
+orientation	landscape
