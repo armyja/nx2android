@@ -26,7 +26,7 @@ class SparseBufferRanges(unittest.TestCase):
         core = (dm / 'gfx_vk_core.c').read_text(encoding='utf-8')
         exec_src = (dm / 'gfx_vk_exec.c').read_text(encoding='utf-8')
 
-        self.assertIn('S.vbuf[b].size && nvn_sparse_address_pool(S.vbuf[b].address, 1) ? S.vbuf[b].size : 1', exec_src)
+        self.assertIn('b < 16 && S.vbuf[b].size && nvn_sparse_address_pool(S.vbuf[b].address, 1) ? S.vbuf[b].size : 1', exec_src)
         self.assertIn('nvn_sparse_address_pool(d->ibuf, 1) ? index_bytes : 1', exec_src)
         self.assertIn('vk_buf_at(d->ibuf, index_lookup, &ib, &io)', exec_src)
         self.assertIn('copy_buffer_span(&r, f, depth, &span)', exec_src)
