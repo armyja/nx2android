@@ -28,6 +28,7 @@ class SparseBufferRanges(unittest.TestCase):
 
         self.assertIn('b < 16 && S.vbuf[b].size && nvn_sparse_address_pool(S.vbuf[b].address, 1) ? S.vbuf[b].size : 1', exec_src)
         self.assertIn('nvn_sparse_address_pool(d->ibuf, 1) ? index_bytes : 1', exec_src)
+        self.assertEqual(exec_src.count('uint64_t index_bytes ='), 1)
         self.assertIn('vk_buf_at(d->ibuf, index_lookup, &ib, &io)', exec_src)
         self.assertIn('copy_buffer_span(&r, f, depth, &span)', exec_src)
         self.assertIn('nvn_sparse_address_pool(c->src, 1) ? span : 1', exec_src)
@@ -58,6 +59,17 @@ class SparseBufferRanges(unittest.TestCase):
         self.assertIn('(im->packaged && !im->gpu_w)', tex)
         self.assertIn('SPARSE_SBUF_COPY_CAP = 32 * 1024 * 1024', exec_src)
         self.assertLess(exec_src.index('if (size > SPARSE_SBUF_COPY_CAP)'), exec_src.index('vk_scratch(size, SB_ALIGN'))
+        tex_view = (dm / 'android/gfx_vk_tex.c').read_text(encoding='utf-8').split('VkBufferView vk_tbuf_view(', 1)[1].split('\n}\n', 1)[0]
+        self.assertLess(tex_view.index('if (!pl) {'), tex_view.index('nvn_hm_get(&g_tbuf_cache, &k)'))
+        unpooled = tex_view.split('if (!pl) {', 1)[1].split('\n    tbkey k', 1)[0]
+        self.assertIn('nvn_sparse_address_pool(addr, 1)', unpooled)
+        self.assertIn('if (storage) return vk_dummy_tbuf(storage)', unpooled)
+        self.assertIn('vk_ubd_read(addr, n, p)', unpooled)
+        self.assertIn('return v;   // the per-bind copy is not cached', unpooled)
+        self.assertIn('return vk_dummy_tbuf(storage)', unpooled)
+        self.assertNotIn('nvn_hm_put(&g_tbuf_cache', unpooled)
+        self.assertIn('tbkey k = {addr, pl->serial,', tex_view)
+        self.assertNotIn('pl ? pl->serial : 0', tex_view)
 
     @unittest.skipUnless(shutil.which('cc'), 'a host C compiler is required')
     def test_transfer_span_includes_row_and_image_strides(self):

@@ -2568,7 +2568,6 @@ static void draw_idx(const p_draw_idx *d) {
     if (!d->ind && d->count < 0) { VKRED_ONCE(99, "indexed draw with a negative index count: skipped"); return; }
     uint32_t isz = d->itype == 0 ? 1 : d->itype == 1 ? 2 : 4;
     uint32_t index_count = d->count > 0 ? (uint32_t)d->count : 0;
-    uint64_t index_bytes = d->ind || !index_count ? 1 : (uint64_t)index_count * isz;
     uint64_t index_lookup = !d->ind && nvn_sparse_address_pool(d->ibuf, 1) ? index_bytes : 1;
     VkCommandBuffer cb = vk_cmd();
     int g_ok = draw_allowed(); if (g_ok == 2 || (g_tracing && g_x_tracepass >= 0)) trace_draw("indexed draw", d->prim, (uint32_t)d->count, (uint32_t)d->instances, d->itype);
