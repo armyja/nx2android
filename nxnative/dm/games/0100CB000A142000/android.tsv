@@ -1,0 +1,10 @@
+# Phoenix Wright: Ace Attorney Trilogy; Unity 2017.4.8f1 IL2CPP, NintendoSDK 5.5.0, NVN API 53.313.
+# Tested 2026-11-12 on OnePlus 8 IN2010 (Snapdragon 865, Adreno 650, Android 16), update 1.1.0.
+# Reached Episode 1, Day 1 - Trial; answered the defendant and victim questions, checked auto-play and touch controls, then saved and reloaded.
+# The first episode is not finished, and games 2 and 3 are untested. On this device the stock Qualcomm Vulkan driver fails at startup;
+# the successful run bundled Turnip 25.99.99. See the README for the tested scope and the device-specific driver note.
+status	boots
+tested	v196608 OnePlus 8 IN2010 (Snapdragon 865, Adreno 650, Android 16)
+package	org.nx2a.aa123
+orientation	landscape
+requires	bcn
